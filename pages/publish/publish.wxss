@@ -1,0 +1,159 @@
+/*publish.wxss*/
+/*发布预测页面样式*/
+
+/*页面描述*/
+.page-desc {
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.page-desc text:first-child {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.page-desc text:last-child {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/*输入框样式*/
+.weui-cells {
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin: 0 30rpx;
+}
+
+.weui-cell {
+  padding: 30rpx;
+}
+
+/*预测内容输入*/
+.prediction-input {
+  min-height: 300rpx;
+  font-size: 30rpx;
+  line-height: 1.6;
+}
+
+.placeholder {
+  color: #999;
+}
+
+.weui-textarea-counter {
+  text-align: right;
+  font-size: 24rpx;
+  color: #999;
+  padding-top: 16rpx;
+}
+
+/*选择项*/
+.weui-cell__bd text {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.weui-cell__ft {
+  font-size: 28rpx;
+}
+
+/*提示信息*/
+.tips {
+  padding: 20rpx 30rpx;
+  font-size: 26rpx;
+}
+
+/*按钮区域*/
+.btn-area {
+  padding: 40rpx 30rpx;
+}
+
+.weui-btn {
+  border-radius: 16rpx;
+  font-size: 32rpx;
+}
+
+.weui-btn_primary {
+  background-color: #1AAD19;
+}
+
+.weui-btn[disabled] {
+  background-color: #a0dca0;
+}
+
+/*日期选择器遮罩*/
+.date-picker-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+
+.date-picker-mask.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/*日期选择器*/
+.date-picker-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.date-picker-wrapper.show {
+  transform: translateY(0);
+}
+
+.date-picker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.date-picker-header .title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.date-picker-header .cancel,
+.date-picker-header .confirm {
+  font-size: 30rpx;
+  padding: 10rpx 20rpx;
+}
+
+.date-picker-header .cancel {
+  color: #999;
+}
+
+.date-picker-header .confirm {
+  color: #1AAD19;
+}
+
+.picker-view {
+  height: 400rpx;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #333;
+}

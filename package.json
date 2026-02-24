@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "canvas": "^3.2.1",
+    "weui-wxss": "^2.6.25"
+  }
+}

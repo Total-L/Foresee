@@ -1,0 +1,111 @@
+<!--profile.wxml-->
+<!--我的页面-->
+<!--使用WeUI组件库实现-->
+
+<view class="container">
+  <!--用户信息区-->
+  <view class="user-info-section">
+    <view class="user-info-card">
+      <view class="user-avatar-wrap" bindtap="getUserAuth">
+        <image 
+          class="avatar-lg" 
+          src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" 
+          mode="aspectFill"
+        ></image>
+        <view class="avatar-tip" wx:if="{{!userInfo}}">点击授权</view>
+      </view>
+      <view class="user-name-wrap">
+        <text class="user-name">{{userInfo.nickName || '未登录'}}</text>
+        <text class="user-tip" wx:if="{{!userInfo}}">登录后可查看我的发布和点赞</text>
+      </view>
+    </view>
+  </view>
+
+  <!--标签页切换-->
+  <view class="weui-tabs">
+    <view class="weui-tabs-bar__wrapp">
+      <scroll-view scroll-x class="weui-tabs-bar__content" scroll-left="{{scrollLeft}}">
+        <block wx:for="{{tabs}}" wx:key="title">
+          <view 
+            class="weui-tabs-bar__item {{activeIndex === index ? 'weui-tabs-bar__item_active' : ''}}" 
+            bindtap="onTabClick" 
+            data-index="{{index}}"
+          >
+            <view class="weui-tabs-bar__title">
+              <text>{{item.title}}</text>
+            </view>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!--列表内容-->
+  <view class="tab-content">
+    <!--我的发布-->
+    <view wx:if="{{activeIndex === 0}}">
+      <view class="weui-panel weui-panel_access prediction-list" wx:if="{{myPredictions.length > 0}}">
+        <view class="weui-panel__bd">
+          <block wx:for="{{myPredictions}}" wx:key="_id">
+            <view class="weui-media-box weui-media-box_text prediction-item" bindtap="goToDetail" data-id="{{item._id}}">
+              <view class="weui-media-box__title weui-media-box__title_in-text prediction-content">
+                {{item.content}}
+              </view>
+              <view class="prediction-meta">
+                <text class="time">{{formatTime(item.createTime)}}</text>
+                <text class="stats">👍 {{item.likeCount || 0}}</text>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+      
+      <!--空状态-->
+      <view class="empty" wx:else>
+        <image src="/images/empty.png" mode="aspectFit"></image>
+        <text>还没有发布过预测</text>
+        <button class="weui-btn weui-btn_primary mt-20" bindtap="goToPublish">去发布</button>
+      </view>
+    </view>
+
+    <!--我的点赞-->
+    <view wx:if="{{activeIndex === 1}}">
+      <view class="weui-panel weui-panel_access prediction-list" wx:if="{{likedPredictions.length > 0}}">
+        <view class="weui-panel__bd">
+          <block wx:for="{{likedPredictions}}" wx:key="_id">
+            <view class="weui-media-box weui-media-box_text prediction-item" bindtap="goToDetail" data-id="{{item._id}}">
+              <view class="weui-media-box__title weui-media-box__title_in-text prediction-content">
+                {{item.content}}
+              </view>
+              <view class="prediction-meta">
+                <text class="author">作者：{{item.authorName || '匿名用户'}}</text>
+                <text class="stats">👍 {{item.likeCount || 0}}</text>
+              </view>
+            </view>
+          </block>
+        </view>
+      </view>
+      
+      <!--空状态-->
+      <view class="empty" wx:else>
+        <image src="/images/empty.png" mode="aspectFit"></image>
+        <text>还没有点赞过预测</text>
+        <button class="weui-btn weui-btn_primary mt-20" bindtap="goToIndex">去看看</button>
+      </view>
+    </view>
+  </view>
+
+  <!--加载中-->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="weui-loading"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!--关于-->
+  <view class="about-section">
+    <view class="weui-cell weui-cell_access" bindtap="showAbout">
+      <view class="weui-cell__bd">关于我们</view>
+      <view class="weui-cell__ft"></view>
+    </view>
+  </view>
+</view>

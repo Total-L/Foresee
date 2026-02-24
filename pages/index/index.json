@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "预见 - 热门预测",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

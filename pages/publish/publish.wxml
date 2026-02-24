@@ -1,0 +1,81 @@
+<!--publish.wxml-->
+<!--发布预测页面-->
+<!--使用WeUI组件库实现-->
+
+<view class="container">
+  <view class="page-desc">
+    <text>发布你的预测观点</text>
+    <text class="text-secondary">字数限制：10-500字</text>
+  </view>
+
+  <!--预测内容输入-->
+  <view class="weui-cells weui-cells_after-title">
+    <view class="weui-cell">
+      <view class="weui-cell__bd">
+        <textarea 
+          class="weui-textarea prediction-input" 
+          placeholder="写下你的预测内容（10-500字）..." 
+          placeholder-class="placeholder"
+          maxlength="500"
+          bindinput="onContentInput"
+          value="{{content}}"
+        />
+        <view class="weui-textarea-counter">
+          <text class="{{content.length < 10 ? 'text-danger' : ''}}">{{content.length}}</text>/500
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!--截止时间选择-->
+  <view class="weui-cells weui-cells_after-title mt-20">
+    <view class="weui-cell weui-cell_access" bindtap="showDatePicker">
+      <view class="weui-cell__bd">
+        <text>预测截止时间</text>
+      </view>
+      <view class="weui-cell__ft">
+        <text class="{{deadline ? '' : 'text-secondary'}}">{{deadline || '请选择'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!--提示信息-->
+  <view class="tips" wx:if="{{errorMsg}}">
+    <text class="text-danger">{{errorMsg}}</text>
+  </view>
+
+  <!--发布按钮-->
+  <view class="btn-area">
+    <button 
+      class="weui-btn weui-btn_primary" 
+      bindtap="handlePublish"
+      loading="{{publishing}}"
+      disabled="{{publishing}}"
+    >发布预测</button>
+  </view>
+
+  <!--日期选择器-->
+  <view class="date-picker-mask" wx:if="{{showDatePicker}}" bindtap="hideDatePicker"></view>
+  <view class="date-picker-wrapper {{showDatePicker ? 'show' : ''}}">
+    <view class="date-picker-header">
+      <text class="cancel" bindtap="hideDatePicker">取消</text>
+      <text class="title">选择截止日期</text>
+      <text class="confirm" bindtap="confirmDate">确定</text>
+    </view>
+    <picker-view 
+      class="picker-view" 
+      value="{{datePickerValue}}" 
+      bindchange="onDateChange"
+    >
+      <picker-view-column>
+        <view class="picker-item" wx:for="{{years}}" wx:key="*this">{{item}}年</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view class="picker-item" wx:for="{{months}}" wx:key="*this">{{item}}月</view>
+      </picker-view-column>
+      <picker-view-column>
+        <view class="picker-item" wx:for="{{days}}" wx:key="*this">{{item}}日</view>
+      </picker-view-column>
+    </picker-view>
+  </view>
+</view>

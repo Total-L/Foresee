@@ -1,0 +1,31 @@
+# 微信小程序
+miniprogram/
+miniprogram_npm/
+node_modules/
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+yarn.lock
+
+# 微信开发者工具
+.vscode/
+*.user
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 私有配置（包含敏感信息，推送到GitHub）
+project.private.config.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志
+logs/
+*.log
+
+# 云函数本地调试
+cloudfunctions/*/node_modules/

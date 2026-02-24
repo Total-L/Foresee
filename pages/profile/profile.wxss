@@ -1,0 +1,203 @@
+/*profile.wxss*/
+/*我的页面样式*/
+
+/*用户信息区*/
+.user-info-section {
+  background: linear-gradient(135deg, #1AAD19 0%, #4CD964 100%);
+  padding: 60rpx 30rpx;
+}
+
+.user-info-card {
+  display: flex;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.user-avatar-wrap {
+  position: relative;
+  margin-right: 30rpx;
+}
+
+.avatar-lg {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid #fff;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.avatar-tip {
+  position: absolute;
+  bottom: -20rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #1AAD19;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  white-space: nowrap;
+}
+
+.user-name-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.user-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+/*标签页*/
+.weui-tabs {
+  background-color: #fff;
+}
+
+.weui-tabs-bar__wrapp {
+  border-bottom: 1rpx solid #eee;
+}
+
+.weui-tabs-bar__content {
+  white-space: nowrap;
+}
+
+.weui-tabs-bar__item {
+  display: inline-block;
+  padding: 24rpx 40rpx;
+}
+
+.weui-tabs-bar__item_active .weui-tabs-bar__title {
+  color: #1AAD19;
+}
+
+.weui-tabs-bar__title {
+  font-size: 30rpx;
+  color: #666;
+  position: relative;
+}
+
+.weui-tabs-bar__item_active .weui-tabs-bar__title::after {
+  content: '';
+  position: absolute;
+  bottom: -12rpx;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background-color: #1AAD19;
+  border-radius: 2rpx;
+}
+
+/*列表内容*/
+.tab-content {
+  min-height: 500rpx;
+}
+
+/*预测列表*/
+.prediction-list {
+  margin: 20rpx;
+  border-radius: 16rpx;
+}
+
+.weui-panel {
+  background-color: #fff;
+}
+
+.weui-media-box {
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.weui-media-box:last-child {
+  border-bottom: none;
+}
+
+/*预测项*/
+.prediction-item {
+  margin-bottom: 0;
+}
+
+.prediction-content {
+  font-size: 30rpx;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.prediction-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.prediction-meta .stats {
+  color: #1AAD19;
+}
+
+/*空状态*/
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  color: #999;
+}
+
+.empty image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty text {
+  font-size: 28rpx;
+  margin-top: 10rpx;
+}
+
+.mt-20 {
+  margin-top: 20rpx;
+}
+
+/*加载中*/
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  color: #999;
+  gap: 16rpx;
+}
+
+/*关于*/
+.about-section {
+  margin-top: 40rpx;
+}
+
+.about-section .weui-cell {
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin: 0 20rpx;
+}
+
+.about-section .weui-cell__bd {
+  font-size: 30rpx;
+  color: #333;
+}
