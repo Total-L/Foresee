@@ -50,9 +50,7 @@ App({
 
   // 初始化云开发
   initCloud() {
-    // 【需替换】请将 CLOUD_ENV_ID 替换为实际的云环境ID
-    // 格式：如 cloudbase-xxx 或 foresee-xxx
-    const CLOUD_ENV_ID = 'YOUR_CLOUD_ENV_ID'; 
+    const CLOUD_ENV_ID = 'cloudbase-6g0lmmva1eed78d6'; 
     
     wx.cloud.init({
       env: CLOUD_ENV_ID,

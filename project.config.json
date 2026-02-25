@@ -6,7 +6,7 @@
   "compileType": "miniprogram",
   "libVersion": "3.14.2",
   "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
-  "cloudFunctionsRoot": "cloudfunctions/",
+  "cloudfunctionRoot": "cloudfunctions/",
   "envId": "YOUR_CLOUD_ENV_ID",
   "setting": {
     "urlCheck": false,
